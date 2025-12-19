@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-blue-200 via-blue-100 to-white min-h-screen flex flex-col">
+  
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-10 py-6">
+    <h2 class="text-2xl font-bold text-blue-700">FlaskSoft</h2>
+
+    <div class="space-x-4">
+      <span class="text-blue-600 font-semibold">
+        {{ user }}
+      </span>
+      <a href="/logout"
+         class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+        Logout
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow flex items-center justify-center">
+    <div class="bg-white shadow-2xl rounded-xl p-10 w-full max-w-lg animate-fadeIn">
+
+      <h2 class="text-3xl font-bold text-blue-700 text-center mb-2">
+        Contact Our Company
+      </h2>
+
+      <p class="text-center text-gray-600 mb-6">
+        We specialize in building professional software solutions 🚀
+      </p>
+
+      {% if success %}
+        <p class="bg-green-100 text-green-700 p-3 rounded mb-4 text-center">
+          Your message has been sent successfully ✅
+        </p>
+      {% endif %}
+
+      <form method="POST" class="space-y-4">
+        <input
+          type="text"
+          name="email"
+          placeholder="Your Email"
+          required
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
+        />
+
+        <textarea
+          name="message"
+          rows="4"
+          placeholder="Your Message"
+          required
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
+        ></textarea>
+
+        <button
+          class="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition transform hover:scale-105"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white/70 text-center py-4 text-gray-600">
+    <p class="text-sm">
+      © 2025 FlaskSoft • Software Development Company
+    </p>
+    <p class="text-xs">
+      Contact: info@flasksoft.com | +20 100 000 0000
+    </p>
+  </footer>
+
+  <!-- Animation -->
+  <style>
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.8s ease-in-out;
+    }
+  </style>
+
+</body>
+</html>
